@@ -1,0 +1,26 @@
+# Dependencias y compilado
+node_modules/
+dist/
+
+# Variables de entorno (los secretos nunca se suben)
+.env
+.env.*
+!.env.example
+
+# Ficheros de trabajo y documentación local (solo se sube el README)
+AGENTS.md
+CLAUDE.md
+*.md
+!README.md
+
+# Diario de desarrollo (solo local)
+docs/proceso.md
+
+# Imágenes subidas
+uploads/
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
