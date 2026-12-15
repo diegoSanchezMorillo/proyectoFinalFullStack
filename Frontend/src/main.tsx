@@ -1,12 +1,14 @@
 /**
  * main.tsx
  * Punto de entrada: monta el componente App dentro del <div id="root"> de index.html.
- * StrictMode solo actúa en desarrollo: avisa de errores comunes ejecutando dos veces
- * algunos componentes y efectos.
+ * StrictMode ayuda a detectar errores en desarrollo.
  */
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+
+// Solo el CSS de Bootstrap. Su JavaScript no se carga: el menú y las ventanas los controla React.
+import "bootstrap/dist/css/bootstrap.min.css";
 
 import App from "./App.tsx";
 
