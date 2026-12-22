@@ -49,3 +49,9 @@ export const ETIQUETAS_ESTADO: Record<EstadoConvocatoria, string> = {
 
 // Elementos que se muestran en cada bloque de la página de inicio.
 export const ELEMENTOS_EN_INICIO = 3;
+
+// Comentarios por página en las listas.
+export const COMENTARIOS_POR_PAGINA = 10;
+
+// Máximo de caracteres de un comentario (el mismo límite que pone la API).
+export const LONGITUD_MAXIMA_COMENTARIO = 1000;
