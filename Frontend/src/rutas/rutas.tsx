@@ -14,6 +14,7 @@ import Convocatorias from "../paginas/publicas/Convocatorias";
 import Inicio from "../paginas/publicas/Inicio";
 import Login from "../paginas/publicas/Login";
 import NoEncontrada from "../paginas/publicas/NoEncontrada";
+import PublicacionDetalle from "../paginas/publicas/PublicacionDetalle";
 import Publicaciones from "../paginas/publicas/Publicaciones";
 import Registro from "../paginas/publicas/Registro";
 
@@ -23,6 +24,7 @@ function Rutas() {
       <Route element={<Layout />}>
         <Route index element={<Inicio />} />
         <Route path="publicaciones" element={<Publicaciones />} />
+        <Route path="publicaciones/:id" element={<PublicacionDetalle />} />
         <Route path="convocatorias" element={<Convocatorias />} />
         <Route path="login" element={<Login />} />
         <Route path="registro" element={<Registro />} />

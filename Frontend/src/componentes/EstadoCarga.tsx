@@ -9,12 +9,12 @@ import type { ReactNode } from "react";
 type Props = {
   cargando: boolean;
   error: string | null;
-  vacio: boolean;
-  mensajeVacio: string;
+  vacio?: boolean;
+  mensajeVacio?: string;
   children: ReactNode;
 };
 
-function EstadoCarga({ cargando, error, vacio, mensajeVacio, children }: Props) {
+function EstadoCarga({ cargando, error, vacio = false, mensajeVacio = "", children }: Props) {
   if (cargando) {
     return (
       <div className="text-center py-5" role="status">
