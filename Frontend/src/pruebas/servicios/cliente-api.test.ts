@@ -5,10 +5,10 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { CLAVE_TOKEN, EVENTO_SESION_CADUCADA } from "../config/constantes";
-import { respuestaFalsa } from "../pruebas/respuesta-falsa";
-import { ErrorApi } from "../utilidades/error-api";
-import { peticion } from "./cliente-api";
+import { CLAVE_TOKEN, EVENTO_SESION_CADUCADA } from "../../config/constantes";
+import { respuestaFalsa } from "../respuesta-falsa";
+import { ErrorApi } from "../../utilidades/error-api";
+import { peticion } from "../../servicios/cliente-api";
 
 describe("peticion", () => {
   const fetchFalso = vi.fn();

@@ -8,10 +8,10 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { CLAVE_TOKEN, CLAVE_USUARIO, EVENTO_SESION_CADUCADA } from "../config/constantes";
-import type { Usuario } from "../tipos/usuario";
-import { useSesion } from "./contexto-sesion";
-import ProveedorSesion from "./ProveedorSesion";
+import { CLAVE_TOKEN, CLAVE_USUARIO, EVENTO_SESION_CADUCADA } from "../../config/constantes";
+import type { Usuario } from "../../tipos/usuario";
+import { useSesion } from "../../contextos/contexto-sesion";
+import ProveedorSesion from "../../contextos/ProveedorSesion";
 
 const usuarioPrueba: Usuario = {
   id: 1,

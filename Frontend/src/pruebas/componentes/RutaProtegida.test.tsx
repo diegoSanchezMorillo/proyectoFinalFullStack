@@ -7,10 +7,10 @@ import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router";
 
-import { CLAVE_TOKEN, CLAVE_USUARIO, ROLES_PANEL } from "../config/constantes";
-import ProveedorSesion from "../contextos/ProveedorSesion";
-import type { Rol, Usuario } from "../tipos/usuario";
-import RutaProtegida from "./RutaProtegida";
+import { CLAVE_TOKEN, CLAVE_USUARIO, ROLES_PANEL } from "../../config/constantes";
+import ProveedorSesion from "../../contextos/ProveedorSesion";
+import type { Rol, Usuario } from "../../tipos/usuario";
+import RutaProtegida from "../../componentes/RutaProtegida";
 
 // Deja en localStorage una sesión del rol indicado, como la que guarda el login.
 function guardarSesionDePrueba(rol: Rol) {

@@ -8,9 +8,9 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { respuestaFalsa } from "../../pruebas/respuesta-falsa";
-import type { PublicacionDetalle as DatosPublicacion } from "../../tipos/publicacion";
-import PublicacionDetalle from "./PublicacionDetalle";
+import { respuestaFalsa } from "../../respuesta-falsa";
+import type { PublicacionDetalle as DatosPublicacion } from "../../../tipos/publicacion";
+import PublicacionDetalle from "../../../paginas/publicas/PublicacionDetalle";
 
 const fetchFalso = vi.fn();
 

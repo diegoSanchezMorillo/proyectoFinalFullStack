@@ -9,10 +9,10 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { PUBLICACIONES_POR_PAGINA } from "../../config/constantes";
-import { respuestaFalsa } from "../../pruebas/respuesta-falsa";
-import type { Publicacion } from "../../tipos/publicacion";
-import Publicaciones from "./Publicaciones";
+import { PUBLICACIONES_POR_PAGINA } from "../../../config/constantes";
+import { respuestaFalsa } from "../../respuesta-falsa";
+import type { Publicacion } from "../../../tipos/publicacion";
+import Publicaciones from "../../../paginas/publicas/Publicaciones";
 
 const fetchFalso = vi.fn();
 
