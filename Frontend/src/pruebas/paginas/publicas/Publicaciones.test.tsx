@@ -13,6 +13,7 @@ import { PUBLICACIONES_POR_PAGINA } from "../../../config/constantes";
 import { respuestaFalsa } from "../../respuesta-falsa";
 import type { Publicacion } from "../../../tipos/publicacion";
 import Publicaciones from "../../../paginas/publicas/Publicaciones";
+import { simularApi } from "../../simular-api";
 
 const fetchFalso = vi.fn();
 
@@ -28,30 +29,6 @@ function crearPublicacion(id: number, titulo: string): Publicacion {
     categoria: { id: 16, nombre: "Comercio local", slug: "comercio-local" },
     localidades: [{ id: 21, nombre: "Estepa" }],
   };
-}
-
-// Simula la API: según la ruta pedida devuelve publicaciones, categorías o localidades.
-function simularApi(publicaciones: Publicacion[], total = publicaciones.length) {
-  fetchFalso.mockImplementation(async (url: string) => {
-    if (url.includes("/categorias")) {
-      return respuestaFalsa(200, {
-        datos: [{ id: 16, nombre: "Comercio local", slug: "comercio-local" }],
-        meta: { pagina: 1, limite: 100, total: 1 },
-      });
-    }
-
-    if (url.includes("/localidades")) {
-      return respuestaFalsa(200, {
-        datos: [{ id: 21, nombre: "Estepa" }],
-        meta: { pagina: 1, limite: 100, total: 1 },
-      });
-    }
-
-    return respuestaFalsa(200, {
-      datos: publicaciones,
-      meta: { pagina: 1, limite: PUBLICACIONES_POR_PAGINA, total },
-    });
-  });
 }
 
 function pintarListado() {
@@ -73,7 +50,11 @@ describe("Publicaciones", () => {
   });
 
   it("muestra una tarjeta por publicación, con enlace a su detalle", async () => {
-    simularApi([crearPublicacion(1, "Charla de comercio"), crearPublicacion(2, "Curso de móvil")]);
+    simularApi(
+      fetchFalso,
+      [crearPublicacion(1, "Charla de comercio"), crearPublicacion(2, "Curso de móvil")],
+      PUBLICACIONES_POR_PAGINA,
+    );
 
     pintarListado();
 
@@ -83,7 +64,7 @@ describe("Publicaciones", () => {
   });
 
   it("avisa cuando no hay publicaciones", async () => {
-    simularApi([]);
+    simularApi(fetchFalso, [], PUBLICACIONES_POR_PAGINA);
 
     pintarListado();
 
@@ -106,7 +87,12 @@ describe("Publicaciones", () => {
   });
 
   it("pide la página siguiente al pulsar Siguiente", async () => {
-    simularApi([crearPublicacion(1, "Charla de comercio")], 8);
+    simularApi(
+      fetchFalso,
+      [crearPublicacion(1, "Charla de comercio")],
+      PUBLICACIONES_POR_PAGINA,
+      8,
+    );
     pintarListado();
     expect(await screen.findByText("Página 1 de 2")).toBeInTheDocument();
 
@@ -117,7 +103,7 @@ describe("Publicaciones", () => {
   });
 
   it("filtra por categoría al elegirla en el desplegable", async () => {
-    simularApi([crearPublicacion(1, "Charla de comercio")]);
+    simularApi(fetchFalso, [crearPublicacion(1, "Charla de comercio")], PUBLICACIONES_POR_PAGINA);
     pintarListado();
     await screen.findByRole("option", { name: "Comercio local" });
 

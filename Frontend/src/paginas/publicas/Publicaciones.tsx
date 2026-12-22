@@ -6,24 +6,22 @@
  */
 
 import { useCallback } from "react";
-import { useSearchParams } from "react-router";
 
 import EstadoCarga from "../../componentes/EstadoCarga";
-import FiltrosPublicaciones, { type NombreFiltro } from "../../componentes/FiltrosPublicaciones";
+import FiltrosPublicaciones from "../../componentes/FiltrosPublicaciones";
 import Paginacion from "../../componentes/Paginacion";
 import TarjetaPublicacion from "../../componentes/TarjetaPublicacion";
 import { useCarga } from "../../hooks/use-carga";
+import { useFiltrosUrl } from "../../hooks/use-filtros-url";
 import { listarCategorias } from "../../servicios/categorias.servicio";
 import { listarLocalidades } from "../../servicios/localidades.servicio";
 import { listarPublicaciones } from "../../servicios/publicaciones.servicio";
 
 function Publicaciones() {
-  const [parametros, setParametros] = useSearchParams();
-
-  // 1. Página y filtros salen de la URL. Una página que no es un número válido cuenta como la 1.
-  const pagina = Math.max(1, Number.parseInt(parametros.get("pagina") ?? "", 10) || 1);
-  const categoria = parametros.get("categoria") ?? "";
-  const localidad = parametros.get("localidad") ?? "";
+  // 1. Página y filtros salen de la URL.
+  const { pagina, leerFiltro, cambiarFiltro, cambiarPagina } = useFiltrosUrl();
+  const categoria = leerFiltro("categoria");
+  const localidad = leerFiltro("localidad");
 
   // 2. Las publicaciones se vuelven a pedir cuando cambia la página o un filtro.
   const pedirPublicaciones = useCallback(
@@ -35,24 +33,6 @@ function Publicaciones() {
   // 3. Las opciones de los desplegables. Si fallan, el listado funciona igual sin filtros.
   const { datos: categorias } = useCarga(listarCategorias);
   const { datos: localidades } = useCarga(listarLocalidades);
-
-  // Cambiar un filtro vuelve a la primera página.
-  function cambiarFiltro(filtro: NombreFiltro, valor: string) {
-    const nuevos = new URLSearchParams(parametros);
-    if (valor) {
-      nuevos.set(filtro, valor);
-    } else {
-      nuevos.delete(filtro);
-    }
-    nuevos.delete("pagina");
-    setParametros(nuevos);
-  }
-
-  function cambiarPagina(nuevaPagina: number) {
-    const nuevos = new URLSearchParams(parametros);
-    nuevos.set("pagina", String(nuevaPagina));
-    setParametros(nuevos);
-  }
 
   const totalPaginas = datos ? Math.ceil(datos.meta.total / datos.meta.limite) : 0;
 

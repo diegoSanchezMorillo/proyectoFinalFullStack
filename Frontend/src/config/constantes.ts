@@ -3,6 +3,7 @@
  * Valores fijos de la aplicación, con nombre, para no repetir textos sueltos por el código.
  */
 
+import type { EstadoConvocatoria, TipoConvocatoria } from "../tipos/convocatoria";
 import type { Rol } from "../tipos/usuario";
 
 // Clave con la que se guarda el token en localStorage.
@@ -28,3 +29,20 @@ export const LIMITE_DESPLEGABLE = 100;
 
 // Carpeta de la API donde están las imágenes subidas.
 export const CARPETA_SUBIDAS = "uploads";
+
+// Convocatorias por página en el listado.
+export const CONVOCATORIAS_POR_PAGINA = 6;
+
+// Texto que se muestra de cada tipo de convocatoria.
+export const ETIQUETAS_TIPO: Record<TipoConvocatoria, string> = {
+  AYUDA: "Ayuda",
+  SUBVENCION: "Subvención",
+  CURSO: "Curso",
+};
+
+// Texto que se muestra de cada estado de convocatoria.
+export const ETIQUETAS_ESTADO: Record<EstadoConvocatoria, string> = {
+  PROXIMA: "Próxima",
+  ABIERTA: "Abierta",
+  CERRADA: "Cerrada",
+};

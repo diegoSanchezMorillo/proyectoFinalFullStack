@@ -5,6 +5,7 @@
  */
 
 import type { Categoria, Localidad } from "../tipos/publicacion";
+import SelectFiltro from "./SelectFiltro";
 
 export type NombreFiltro = "categoria" | "localidad";
 
@@ -20,41 +21,25 @@ function FiltrosPublicaciones({ categorias, localidades, categoria, localidad, a
   return (
     <div className="row g-3 mb-4">
       <div className="col-12 col-md-6">
-        <label htmlFor="filtro-categoria" className="form-label">
-          Categoría
-        </label>
-        <select
+        <SelectFiltro
           id="filtro-categoria"
-          className="form-select"
-          value={categoria}
-          onChange={(evento) => alCambiar("categoria", evento.target.value)}
-        >
-          <option value="">Todas las categorías</option>
-          {categorias.map((opcion) => (
-            <option key={opcion.id} value={opcion.id}>
-              {opcion.nombre}
-            </option>
-          ))}
-        </select>
+          etiqueta="Categoría"
+          textoTodas="Todas las categorías"
+          opciones={categorias}
+          valor={categoria}
+          alCambiar={(valor) => alCambiar("categoria", valor)}
+        />
       </div>
 
       <div className="col-12 col-md-6">
-        <label htmlFor="filtro-localidad" className="form-label">
-          Localidad
-        </label>
-        <select
+        <SelectFiltro
           id="filtro-localidad"
-          className="form-select"
-          value={localidad}
-          onChange={(evento) => alCambiar("localidad", evento.target.value)}
-        >
-          <option value="">Todas las localidades</option>
-          {localidades.map((opcion) => (
-            <option key={opcion.id} value={opcion.id}>
-              {opcion.nombre}
-            </option>
-          ))}
-        </select>
+          etiqueta="Localidad"
+          textoTodas="Todas las localidades"
+          opciones={localidades}
+          valor={localidad}
+          alCambiar={(valor) => alCambiar("localidad", valor)}
+        />
       </div>
     </div>
   );

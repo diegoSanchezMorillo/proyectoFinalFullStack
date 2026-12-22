@@ -10,6 +10,7 @@ import RutaProtegida from "../componentes/RutaProtegida";
 import { ROLES_PANEL } from "../config/constantes";
 import Panel from "../paginas/panel/Panel";
 import MisComentarios from "../paginas/usuario/MisComentarios";
+import ConvocatoriaDetalle from "../paginas/publicas/ConvocatoriaDetalle";
 import Convocatorias from "../paginas/publicas/Convocatorias";
 import Inicio from "../paginas/publicas/Inicio";
 import Login from "../paginas/publicas/Login";
@@ -26,6 +27,7 @@ function Rutas() {
         <Route path="publicaciones" element={<Publicaciones />} />
         <Route path="publicaciones/:id" element={<PublicacionDetalle />} />
         <Route path="convocatorias" element={<Convocatorias />} />
+        <Route path="convocatorias/:id" element={<ConvocatoriaDetalle />} />
         <Route path="login" element={<Login />} />
         <Route path="registro" element={<Registro />} />
         <Route
