@@ -19,3 +19,12 @@ export const EVENTO_SESION_CADUCADA = "sesion-caducada";
 
 // Roles que pueden entrar al panel de gestión.
 export const ROLES_PANEL: Rol[] = ["EDITOR", "ADMIN"];
+
+// Publicaciones por página en el listado (6 encaja en la rejilla de 1, 2 y 3 columnas).
+export const PUBLICACIONES_POR_PAGINA = 6;
+
+// Elementos que se piden para los desplegables de filtros (el máximo que admite la API).
+export const LIMITE_DESPLEGABLE = 100;
+
+// Carpeta de la API donde están las imágenes subidas.
+export const CARPETA_SUBIDAS = "uploads";

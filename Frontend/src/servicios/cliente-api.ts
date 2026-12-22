@@ -10,15 +10,32 @@ import type { CuerpoError } from "../tipos/api";
 import { leerToken } from "../utilidades/almacen-sesion";
 import { ErrorApi } from "../utilidades/error-api";
 
+type Parametros = Record<string, string | number | undefined>;
+
 type Opciones = {
   metodo?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   cuerpo?: unknown;
+  parametros?: Parametros;
 };
+
+// Añade a la ruta los parámetros de consulta (?pagina=2). Los vacíos no se envían.
+function conParametros(ruta: string, parametros: Parametros = {}) {
+  const consulta = new URLSearchParams();
+
+  for (const [nombre, valor] of Object.entries(parametros)) {
+    if (valor !== undefined && valor !== "") {
+      consulta.set(nombre, String(valor));
+    }
+  }
+
+  const texto = consulta.toString();
+  return texto ? `${ruta}?${texto}` : ruta;
+}
 
 /**
  * Hace una petición a la API y devuelve el JSON de la respuesta.
  * @param ruta Ruta sin el prefijo de la API, por ejemplo "/auth/login".
- * @param opciones Método (GET por defecto) y cuerpo, que se envía como JSON.
+ * @param opciones Método (GET por defecto), cuerpo (se envía como JSON) y parámetros de consulta.
  * @returns La respuesta tal cual, por ejemplo { datos, mensaje }.
  * @throws ErrorApi si la API responde con un error o no se puede conectar.
  */
@@ -33,7 +50,7 @@ export async function peticion<T>(ruta: string, opciones: Opciones = {}): Promis
   // 2. Petición. Si no hay red o la API está apagada, fetch lanza un error.
   let respuesta: Response;
   try {
-    respuesta = await fetch(`${entorno.urlApi}${ruta}`, {
+    respuesta = await fetch(`${entorno.urlApi}${conParametros(ruta, opciones.parametros)}`, {
       method: opciones.metodo ?? "GET",
       headers: cabeceras,
       body: opciones.cuerpo === undefined ? undefined : JSON.stringify(opciones.cuerpo),

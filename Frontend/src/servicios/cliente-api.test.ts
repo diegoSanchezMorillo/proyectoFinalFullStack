@@ -43,6 +43,19 @@ describe("peticion", () => {
     );
   });
 
+  it("añade los parámetros a la URL y omite los vacíos", async () => {
+    fetchFalso.mockResolvedValue(respuestaFalsa(200, { datos: [] }));
+
+    await peticion("/publicaciones", {
+      parametros: { pagina: 2, limite: 6, categoria: "", localidad: undefined },
+    });
+
+    expect(fetchFalso).toHaveBeenCalledWith(
+      "http://api.prueba/api/v1/publicaciones?pagina=2&limite=6",
+      expect.anything(),
+    );
+  });
+
   it("convierte un error de la API en un ErrorApi", async () => {
     fetchFalso.mockResolvedValue(
       respuestaFalsa(409, { error: { codigo: "CATEGORIA_DUPLICADA", mensaje: "Ya existe" } }),
