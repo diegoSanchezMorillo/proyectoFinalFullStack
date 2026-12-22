@@ -5,7 +5,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { CLAVE_TOKEN } from "../config/constantes";
+import { CLAVE_TOKEN, EVENTO_SESION_CADUCADA } from "../config/constantes";
 import { ErrorApi } from "../utilidades/error-api";
 import { peticion } from "./cliente-api";
 
@@ -16,13 +16,17 @@ function respuestaFalsa(estado: number, cuerpo?: unknown) {
 
 describe("peticion", () => {
   const fetchFalso = vi.fn();
+  const alCaducar = vi.fn();
 
   beforeEach(() => {
     vi.stubGlobal("fetch", fetchFalso);
+    window.addEventListener(EVENTO_SESION_CADUCADA, alCaducar);
   });
 
   afterEach(() => {
     fetchFalso.mockReset();
+    alCaducar.mockReset();
+    window.removeEventListener(EVENTO_SESION_CADUCADA, alCaducar);
     vi.unstubAllGlobals();
     localStorage.clear();
   });
@@ -64,5 +68,33 @@ describe("peticion", () => {
 
     const opciones = fetchFalso.mock.calls[0][1];
     expect(opciones.headers.Authorization).toBe("Bearer token-de-prueba");
+  });
+
+  it("avisa de que la sesión ha caducado cuando la API responde TOKEN_CADUCADO", async () => {
+    fetchFalso.mockResolvedValue(
+      respuestaFalsa(401, { error: { codigo: "TOKEN_CADUCADO", mensaje: "Token caducado" } }),
+    );
+
+    await expect(peticion("/prueba")).rejects.toMatchObject({
+      estado: 401,
+      codigo: "TOKEN_CADUCADO",
+    });
+
+    expect(alCaducar).toHaveBeenCalledTimes(1);
+  });
+
+  it("no avisa de caducidad cuando las credenciales del login son incorrectas", async () => {
+    fetchFalso.mockResolvedValue(
+      respuestaFalsa(401, {
+        error: { codigo: "CREDENCIALES_INVALIDAS", mensaje: "Email o contraseña incorrectos" },
+      }),
+    );
+
+    await expect(peticion("/auth/login", { metodo: "POST" })).rejects.toMatchObject({
+      estado: 401,
+      codigo: "CREDENCIALES_INVALIDAS",
+    });
+
+    expect(alCaducar).not.toHaveBeenCalled();
   });
 });

@@ -7,6 +7,7 @@ import { Route, Routes } from "react-router";
 
 import Layout from "../componentes/Layout";
 import RutaProtegida from "../componentes/RutaProtegida";
+import { ROLES_PANEL } from "../config/constantes";
 import Panel from "../paginas/panel/Panel";
 import MisComentarios from "../paginas/usuario/MisComentarios";
 import Convocatorias from "../paginas/publicas/Convocatorias";
@@ -36,7 +37,7 @@ function Rutas() {
         <Route
           path="panel"
           element={
-            <RutaProtegida roles={["EDITOR", "ADMIN"]}>
+            <RutaProtegida roles={ROLES_PANEL}>
               <Panel />
             </RutaProtegida>
           }
