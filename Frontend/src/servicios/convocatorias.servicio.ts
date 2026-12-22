@@ -38,3 +38,13 @@ export async function obtenerConvocatoria(id: string | number) {
 
   return respuesta.datos;
 }
+
+/**
+ * Pide las convocatorias que cierran en los próximos días, la más urgente primero.
+ * @param limite Cuántas se piden.
+ */
+export async function listarProximasACerrar(limite: number) {
+  return peticion<Listado<Convocatoria>>("/convocatorias/proximas-a-cerrar", {
+    parametros: { limite },
+  });
+}

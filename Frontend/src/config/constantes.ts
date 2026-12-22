@@ -46,3 +46,6 @@ export const ETIQUETAS_ESTADO: Record<EstadoConvocatoria, string> = {
   ABIERTA: "Abierta",
   CERRADA: "Cerrada",
 };
+
+// Elementos que se muestran en cada bloque de la página de inicio.
+export const ELEMENTOS_EN_INICIO = 3;

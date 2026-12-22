@@ -10,17 +10,19 @@ import { peticion } from "./cliente-api";
 
 type Filtros = {
   pagina: number;
+  limite?: number;
   categoria?: string;
   localidad?: string;
 };
 
 /**
  * Pide una página de publicaciones, con filtros opcionales por categoría y localidad.
+ * Si no se indica el límite, se usan las que caben en una página del listado.
  * @returns Las publicaciones y los datos de paginación.
  */
 export async function listarPublicaciones(filtros: Filtros) {
   return peticion<Listado<Publicacion>>("/publicaciones", {
-    parametros: { ...filtros, limite: PUBLICACIONES_POR_PAGINA },
+    parametros: { limite: PUBLICACIONES_POR_PAGINA, ...filtros },
   });
 }
 
