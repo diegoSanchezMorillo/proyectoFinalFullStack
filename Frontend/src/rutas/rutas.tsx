@@ -6,10 +6,15 @@
 import { Route, Routes } from "react-router";
 
 import Layout from "../componentes/Layout";
+import RutaProtegida from "../componentes/RutaProtegida";
+import Panel from "../paginas/panel/Panel";
+import MisComentarios from "../paginas/usuario/MisComentarios";
 import Convocatorias from "../paginas/publicas/Convocatorias";
 import Inicio from "../paginas/publicas/Inicio";
+import Login from "../paginas/publicas/Login";
 import NoEncontrada from "../paginas/publicas/NoEncontrada";
 import Publicaciones from "../paginas/publicas/Publicaciones";
+import Registro from "../paginas/publicas/Registro";
 
 function Rutas() {
   return (
@@ -18,6 +23,24 @@ function Rutas() {
         <Route index element={<Inicio />} />
         <Route path="publicaciones" element={<Publicaciones />} />
         <Route path="convocatorias" element={<Convocatorias />} />
+        <Route path="login" element={<Login />} />
+        <Route path="registro" element={<Registro />} />
+        <Route
+          path="mis-comentarios"
+          element={
+            <RutaProtegida>
+              <MisComentarios />
+            </RutaProtegida>
+          }
+        />
+        <Route
+          path="panel"
+          element={
+            <RutaProtegida roles={["EDITOR", "ADMIN"]}>
+              <Panel />
+            </RutaProtegida>
+          }
+        />
         <Route path="*" element={<NoEncontrada />} />
       </Route>
     </Routes>

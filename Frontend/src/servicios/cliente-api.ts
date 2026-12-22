@@ -4,9 +4,10 @@
  * fallos en ErrorApi.
  */
 
-import { CLAVE_TOKEN } from "../config/constantes";
+import { CODIGOS_SESION_INVALIDA, EVENTO_SESION_CADUCADA } from "../config/constantes";
 import { entorno } from "../config/entorno";
 import type { CuerpoError } from "../tipos/api";
+import { leerToken } from "../utilidades/almacen-sesion";
 import { ErrorApi } from "../utilidades/error-api";
 
 type Opciones = {
@@ -24,7 +25,7 @@ type Opciones = {
 export async function peticion<T>(ruta: string, opciones: Opciones = {}): Promise<T> {
   // 1. Cabeceras: JSON y, si hay sesión, el token.
   const cabeceras: Record<string, string> = { "Content-Type": "application/json" };
-  const token = localStorage.getItem(CLAVE_TOKEN);
+  const token = leerToken();
   if (token) {
     cabeceras.Authorization = `Bearer ${token}`;
   }
@@ -61,6 +62,10 @@ export async function peticion<T>(ruta: string, opciones: Opciones = {}): Promis
   // 5. Los errores de la API traen { error: { codigo, mensaje, detalles? } }.
   if (!respuesta.ok) {
     const { error } = cuerpo as CuerpoError;
+    // El token ha caducado o no vale: se avisa para que se cierre la sesión.
+    if (CODIGOS_SESION_INVALIDA.includes(error.codigo)) {
+      window.dispatchEvent(new Event(EVENTO_SESION_CADUCADA));
+    }
     throw new ErrorApi(respuesta.status, error.codigo, error.mensaje, error.detalles);
   }
 

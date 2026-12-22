@@ -5,12 +5,15 @@
 
 import { BrowserRouter } from "react-router";
 
+import ProveedorSesion from "./contextos/ProveedorSesion";
 import Rutas from "./rutas/rutas";
 
 function App() {
   return (
     <BrowserRouter>
-      <Rutas />
+      <ProveedorSesion>
+        <Rutas />
+      </ProveedorSesion>
     </BrowserRouter>
   );
 }

@@ -1,0 +1,60 @@
+/**
+ * tema.css
+ * Colores y fuentes de Conexión Rural. Sobrescribe las variables de Bootstrap.
+ */
+
+:root {
+  /* Verde olivo: color principal (botones, enlaces). */
+  --bs-primary: #4a6b3a;
+  --bs-primary-rgb: 74, 107, 58;
+  --bs-link-color: #4a6b3a;
+  --bs-link-color-rgb: 74, 107, 58;
+
+  /* Terracota: acento. Se ve al pasar el ratón por un enlace. */
+  --bs-link-hover-color: #b5532e;
+  --bs-link-hover-color-rgb: 181, 83, 46;
+
+  /* Fondo crema y texto casi negro cálido. */
+  --bs-body-bg: #faf6ee;
+  --bs-body-bg-rgb: 250, 246, 238;
+  --bs-body-color: #2b2a26;
+  --bs-body-color-rgb: 43, 42, 38;
+  --bs-secondary-color: #6b6a62;
+
+  /* Fondo del menú. */
+  --bs-tertiary-bg: #f1ebdd;
+  --bs-tertiary-bg-rgb: 241, 235, 221;
+
+  --bs-body-font-family: "Inter", system-ui, sans-serif;
+}
+
+/* Titulares y nombre del sitio en Lora. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.navbar-brand {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+}
+
+/* Bootstrap define cada botón con sus propias variables: hay que cambiarlas aquí. */
+.btn-primary {
+  --bs-btn-bg: #4a6b3a;
+  --bs-btn-border-color: #4a6b3a;
+  --bs-btn-hover-bg: #3d5930;
+  --bs-btn-hover-border-color: #3d5930;
+  --bs-btn-active-bg: #3d5930;
+  --bs-btn-active-border-color: #3d5930;
+  --bs-btn-disabled-bg: #4a6b3a;
+  --bs-btn-disabled-border-color: #4a6b3a;
+  --bs-btn-focus-shadow-rgb: 74, 107, 58;
+}
+
+/* Borde y halo verdes cuando un campo tiene el foco (por defecto son azules). */
+.form-control:focus {
+  border-color: #4a6b3a;
+  box-shadow: 0 0 0 0.25rem rgba(74, 107, 58, 0.25);
+}
