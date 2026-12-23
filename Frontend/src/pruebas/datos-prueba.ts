@@ -6,6 +6,7 @@
 
 import type { Comentario, ComentarioPropio } from "../tipos/comentario";
 import type { Convocatoria } from "../tipos/convocatoria";
+import type { PublicacionGestion } from "../tipos/publicacion";
 
 export function crearConvocatoria(
   id: number,
@@ -54,6 +55,26 @@ export function crearComentarioPropio(
     ...crearComentario(id, contenido, { estado: "PENDIENTE" }),
     publicacion: { id: 18, titulo: "Charla de comercio" },
     convocatoria: null,
+    ...cambios,
+  };
+}
+
+export function crearPublicacionGestion(
+  id: number,
+  titulo: string,
+  cambios: Partial<PublicacionGestion> = {},
+): PublicacionGestion {
+  return {
+    id,
+    titulo,
+    slug: `publicacion-${id}`,
+    resumen: `Resumen de ${titulo}`,
+    imagen: null,
+    fechaPublicacion: null,
+    estado: "BORRADOR",
+    autor: { id: 1, nombre: "Equipo editorial" },
+    categoria: { id: 16, nombre: "Comercio local", slug: "comercio-local" },
+    localidades: [{ id: 21, nombre: "Estepa" }],
     ...cambios,
   };
 }

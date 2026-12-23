@@ -32,16 +32,28 @@ function conParametros(ruta: string, parametros: Parametros = {}) {
   return texto ? `${ruta}?${texto}` : ruta;
 }
 
+// Un FormData (un fichero) se envía tal cual. Todo lo demás, como JSON.
+function cuerpoDePeticion(cuerpo: unknown) {
+  if (cuerpo === undefined || cuerpo instanceof FormData) {
+    return cuerpo;
+  }
+  return JSON.stringify(cuerpo);
+}
+
 /**
  * Hace una petición a la API y devuelve el JSON de la respuesta.
  * @param ruta Ruta sin el prefijo de la API, por ejemplo "/auth/login".
- * @param opciones Método (GET por defecto), cuerpo (se envía como JSON) y parámetros de consulta.
+ * @param opciones Método (GET por defecto), cuerpo (JSON o un FormData con un fichero) y parámetros de consulta.
  * @returns La respuesta tal cual, por ejemplo { datos, mensaje }.
  * @throws ErrorApi si la API responde con un error o no se puede conectar.
  */
 export async function peticion<T>(ruta: string, opciones: Opciones = {}): Promise<T> {
-  // 1. Cabeceras: JSON y, si hay sesión, el token.
-  const cabeceras: Record<string, string> = { "Content-Type": "application/json" };
+  // 1. Cabeceras: JSON (salvo con un fichero) y, si hay sesión, el token. Con un FormData no
+  // se pone Content-Type: lo pone el navegador, con el separador que necesita.
+  const cabeceras: Record<string, string> = {};
+  if (!(opciones.cuerpo instanceof FormData)) {
+    cabeceras["Content-Type"] = "application/json";
+  }
   const token = leerToken();
   if (token) {
     cabeceras.Authorization = `Bearer ${token}`;
@@ -53,7 +65,7 @@ export async function peticion<T>(ruta: string, opciones: Opciones = {}): Promis
     respuesta = await fetch(`${entorno.urlApi}${conParametros(ruta, opciones.parametros)}`, {
       method: opciones.metodo ?? "GET",
       headers: cabeceras,
-      body: opciones.cuerpo === undefined ? undefined : JSON.stringify(opciones.cuerpo),
+      body: cuerpoDePeticion(opciones.cuerpo),
     });
   } catch {
     throw new ErrorApi(0, "SIN_CONEXION", "No se puede conectar con el servidor");

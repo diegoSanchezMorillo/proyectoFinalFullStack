@@ -106,4 +106,16 @@ describe("peticion", () => {
 
     expect(alCaducar).not.toHaveBeenCalled();
   });
+
+  it("envía un FormData tal cual, sin Content-Type de JSON", async () => {
+    fetchFalso.mockResolvedValue(respuestaFalsa(200, { datos: {} }));
+    const formulario = new FormData();
+    formulario.append("imagen", new File(["x"], "foto.png", { type: "image/png" }));
+
+    await peticion("/publicaciones/5/imagen", { metodo: "PUT", cuerpo: formulario });
+
+    const opciones = fetchFalso.mock.calls[0][1];
+    expect(opciones.body).toBe(formulario);
+    expect(opciones.headers).not.toHaveProperty("Content-Type");
+  });
 });

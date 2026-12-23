@@ -1,7 +1,7 @@
 /**
  * SelectFiltro.tsx
- * Desplegable con su etiqueta para filtrar un listado. La primera opción deja el filtro vacío.
- * Sirve para cualquier filtro: recibe las opciones y avisa del valor elegido.
+ * Desplegable con su etiqueta, para filtros y para formularios. La primera opción deja el valor
+ * vacío. Recibe las opciones, avisa del valor elegido y, si hay error, lo muestra.
  */
 
 export type OpcionFiltro = {
@@ -16,9 +16,10 @@ type Props = {
   opciones: OpcionFiltro[];
   valor: string;
   alCambiar: (valor: string) => void;
+  error?: string;
 };
 
-function SelectFiltro({ id, etiqueta, textoTodas, opciones, valor, alCambiar }: Props) {
+function SelectFiltro({ id, etiqueta, textoTodas, opciones, valor, alCambiar, error }: Props) {
   return (
     <>
       <label htmlFor={id} className="form-label">
@@ -26,7 +27,8 @@ function SelectFiltro({ id, etiqueta, textoTodas, opciones, valor, alCambiar }: 
       </label>
       <select
         id={id}
-        className="form-select"
+        className={error ? "form-select is-invalid" : "form-select"}
+        aria-invalid={error ? true : undefined}
         value={valor}
         onChange={(evento) => alCambiar(evento.target.value)}
       >
@@ -37,6 +39,7 @@ function SelectFiltro({ id, etiqueta, textoTodas, opciones, valor, alCambiar }: 
           </option>
         ))}
       </select>
+      {error && <div className="invalid-feedback">{error}</div>}
     </>
   );
 }

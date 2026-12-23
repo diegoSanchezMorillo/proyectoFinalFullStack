@@ -5,6 +5,7 @@
 
 import type { EstadoComentario } from "../tipos/comentario";
 import type { EstadoConvocatoria, TipoConvocatoria } from "../tipos/convocatoria";
+import type { EstadoPublicacion } from "../tipos/publicacion";
 import type { Rol } from "../tipos/usuario";
 
 // Clave con la que se guarda el token en localStorage.
@@ -63,3 +64,20 @@ export const ETIQUETAS_ESTADO_COMENTARIO: Record<EstadoComentario, string> = {
   APROBADO: "Aprobado",
   RECHAZADO: "Rechazado",
 };
+
+// Texto que se muestra de cada estado de publicación.
+export const ETIQUETAS_ESTADO_PUBLICACION: Record<EstadoPublicacion, string> = {
+  BORRADOR: "Borrador",
+  PUBLICADA: "Publicada",
+  PROGRAMADA: "Programada",
+};
+
+// Elementos por página en los listados del panel.
+export const ELEMENTOS_POR_PAGINA_GESTION = 10;
+
+// Tamaño máximo de una imagen subida, en MB y en bytes: el mismo límite que pone la API.
+export const TAMANO_MAXIMO_IMAGEN_MB = 2;
+export const TAMANO_MAXIMO_IMAGEN = TAMANO_MAXIMO_IMAGEN_MB * 1024 * 1024;
+
+// Formatos de imagen que admite la API.
+export const TIPOS_IMAGEN = ["image/jpeg", "image/png", "image/webp"];

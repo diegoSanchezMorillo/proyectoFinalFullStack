@@ -3,12 +3,15 @@
  * Define las rutas de la aplicación. Todas cuelgan del Layout.
  */
 
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
 
 import Layout from "../componentes/Layout";
 import RutaProtegida from "../componentes/RutaProtegida";
 import { ROLES_PANEL } from "../config/constantes";
 import Panel from "../paginas/panel/Panel";
+import PublicacionEditar from "../paginas/panel/PublicacionEditar";
+import PublicacionesGestion from "../paginas/panel/PublicacionesGestion";
+import PublicacionNueva from "../paginas/panel/PublicacionNueva";
 import MisComentarios from "../paginas/usuario/MisComentarios";
 import ConvocatoriaDetalle from "../paginas/publicas/ConvocatoriaDetalle";
 import Convocatorias from "../paginas/publicas/Convocatorias";
@@ -45,7 +48,12 @@ function Rutas() {
               <Panel />
             </RutaProtegida>
           }
-        />
+        >
+          <Route index element={<Navigate to="publicaciones" replace />} />
+          <Route path="publicaciones" element={<PublicacionesGestion />} />
+          <Route path="publicaciones/nueva" element={<PublicacionNueva />} />
+          <Route path="publicaciones/:id" element={<PublicacionEditar />} />
+        </Route>
         <Route path="*" element={<NoEncontrada />} />
       </Route>
     </Routes>
