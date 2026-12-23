@@ -8,10 +8,12 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+import ProveedorSesion from "../../../contextos/ProveedorSesion";
 import ConvocatoriaDetalle from "../../../paginas/publicas/ConvocatoriaDetalle";
 import type { Convocatoria } from "../../../tipos/convocatoria";
 import { crearConvocatoria } from "../../datos-prueba";
 import { respuestaFalsa } from "../../respuesta-falsa";
+import { simularDetalle } from "../../simular-detalle";
 
 const fetchFalso = vi.fn();
 
@@ -19,15 +21,17 @@ const fetchFalso = vi.fn();
 function pintarDetalle() {
   render(
     <MemoryRouter initialEntries={["/convocatorias/20"]}>
-      <Routes>
-        <Route path="/convocatorias/:id" element={<ConvocatoriaDetalle />} />
-      </Routes>
+      <ProveedorSesion>
+        <Routes>
+          <Route path="/convocatorias/:id" element={<ConvocatoriaDetalle />} />
+        </Routes>
+      </ProveedorSesion>
     </MemoryRouter>,
   );
 }
 
 function responderCon(convocatoria: Convocatoria) {
-  fetchFalso.mockResolvedValue(respuestaFalsa(200, { datos: convocatoria }));
+  simularDetalle(fetchFalso, convocatoria);
 }
 
 describe("ConvocatoriaDetalle", () => {
@@ -62,6 +66,10 @@ describe("ConvocatoriaDetalle", () => {
       "http://api.prueba/api/v1/convocatorias/20",
       expect.anything(),
     );
+    expect(fetchFalso).toHaveBeenCalledWith(
+      expect.stringContaining("convocatoriaId=20"),
+      expect.anything(),
+    );
   });
 
   it("no muestra el botón cuando la convocatoria no tiene enlace", async () => {
@@ -81,6 +89,17 @@ describe("ConvocatoriaDetalle", () => {
     expect(
       await screen.findByText("El plazo de esta convocatoria ha terminado."),
     ).toBeInTheDocument();
+  });
+
+  it("no ofrece escribir comentarios cuando está cerrada", async () => {
+    responderCon(crearConvocatoria(20, "Curso de móvil", { estado: "CERRADA" }));
+
+    pintarDetalle();
+
+    expect(
+      await screen.findByText("La convocatoria está cerrada y ya no admite comentarios."),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
   });
 
   it("muestra el mensaje de la API cuando la convocatoria no existe", async () => {

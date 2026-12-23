@@ -8,6 +8,7 @@ import { useCallback } from "react";
 import { Link, useParams } from "react-router";
 
 import EstadoCarga from "../../componentes/EstadoCarga";
+import SeccionComentarios from "../../componentes/SeccionComentarios";
 import { useCarga } from "../../hooks/use-carga";
 import { obtenerPublicacion } from "../../servicios/publicaciones.servicio";
 import { formatearFecha } from "../../utilidades/formatear-fecha";
@@ -29,34 +30,39 @@ function PublicacionDetalle() {
 
       <EstadoCarga cargando={cargando} error={error}>
         {publicacion && (
-          <article>
-            {imagen && (
-              <div className="ratio ratio-21x9 mb-4">
-                <img src={imagen} className="rounded object-fit-cover" alt="" />
-              </div>
-            )}
-
-            <p className="text-body-secondary mb-1">{publicacion.categoria.nombre}</p>
-            <h1>{publicacion.titulo}</h1>
-
-            <p className="text-body-secondary mb-1">
-              Por {publicacion.autor.nombre}
-              {publicacion.fechaPublicacion && (
-                <>
-                  {" · "}
-                  <time dateTime={publicacion.fechaPublicacion}>
-                    {formatearFecha(publicacion.fechaPublicacion)}
-                  </time>
-                </>
+          <>
+            <article>
+              {imagen && (
+                <div className="ratio ratio-21x9 mb-4">
+                  <img src={imagen} className="rounded object-fit-cover" alt="" />
+                </div>
               )}
-            </p>
-            <p className="text-body-secondary">
-              Localidades: {publicacion.localidades.map((localidad) => localidad.nombre).join(", ")}
-            </p>
 
-            <p className="lead">{publicacion.resumen}</p>
-            <div className="texto-con-saltos">{publicacion.contenido}</div>
-          </article>
+              <p className="text-body-secondary mb-1">{publicacion.categoria.nombre}</p>
+              <h1>{publicacion.titulo}</h1>
+
+              <p className="text-body-secondary mb-1">
+                Por {publicacion.autor.nombre}
+                {publicacion.fechaPublicacion && (
+                  <>
+                    {" · "}
+                    <time dateTime={publicacion.fechaPublicacion}>
+                      {formatearFecha(publicacion.fechaPublicacion)}
+                    </time>
+                  </>
+                )}
+              </p>
+              <p className="text-body-secondary">
+                Localidades:{" "}
+                {publicacion.localidades.map((localidad) => localidad.nombre).join(", ")}
+              </p>
+
+              <p className="lead">{publicacion.resumen}</p>
+              <div className="texto-con-saltos">{publicacion.contenido}</div>
+            </article>
+
+            <SeccionComentarios key={publicacion.id} tipo="publicacion" id={publicacion.id} />
+          </>
         )}
       </EstadoCarga>
     </>

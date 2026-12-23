@@ -3,6 +3,7 @@
  * Valores fijos de la aplicación, con nombre, para no repetir textos sueltos por el código.
  */
 
+import type { EstadoComentario } from "../tipos/comentario";
 import type { EstadoConvocatoria, TipoConvocatoria } from "../tipos/convocatoria";
 import type { Rol } from "../tipos/usuario";
 
@@ -55,3 +56,10 @@ export const COMENTARIOS_POR_PAGINA = 10;
 
 // Máximo de caracteres de un comentario (el mismo límite que pone la API).
 export const LONGITUD_MAXIMA_COMENTARIO = 1000;
+
+// Texto que se muestra de cada estado de comentario.
+export const ETIQUETAS_ESTADO_COMENTARIO: Record<EstadoComentario, string> = {
+  PENDIENTE: "Pendiente de revisión",
+  APROBADO: "Aprobado",
+  RECHAZADO: "Rechazado",
+};

@@ -9,6 +9,8 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { respuestaFalsa } from "../../respuesta-falsa";
+import { simularDetalle } from "../../simular-detalle";
+import ProveedorSesion from "../../../contextos/ProveedorSesion";
 import type { PublicacionDetalle as DatosPublicacion } from "../../../tipos/publicacion";
 import PublicacionDetalle from "../../../paginas/publicas/PublicacionDetalle";
 
@@ -36,9 +38,11 @@ function crearDetalle(contenido: string): DatosPublicacion {
 function pintarDetalle() {
   return render(
     <MemoryRouter initialEntries={["/publicaciones/18"]}>
-      <Routes>
-        <Route path="/publicaciones/:id" element={<PublicacionDetalle />} />
-      </Routes>
+      <ProveedorSesion>
+        <Routes>
+          <Route path="/publicaciones/:id" element={<PublicacionDetalle />} />
+        </Routes>
+      </ProveedorSesion>
     </MemoryRouter>,
   );
 }
@@ -54,9 +58,7 @@ describe("PublicacionDetalle", () => {
   });
 
   it("muestra los datos de la publicación y pide la que indica la URL", async () => {
-    fetchFalso.mockResolvedValue(
-      respuestaFalsa(200, { datos: crearDetalle("La asociación organiza una charla.") }),
-    );
+    simularDetalle(fetchFalso, crearDetalle("La asociación organiza una charla."));
 
     pintarDetalle();
 
@@ -69,6 +71,11 @@ describe("PublicacionDetalle", () => {
     expect(screen.getByText("La asociación organiza una charla.")).toBeInTheDocument();
     expect(fetchFalso).toHaveBeenCalledWith(
       "http://api.prueba/api/v1/publicaciones/18",
+      expect.anything(),
+    );
+    expect(await screen.findByText("Todavía no hay comentarios.")).toBeInTheDocument();
+    expect(fetchFalso).toHaveBeenCalledWith(
+      expect.stringContaining("publicacionId=18"),
       expect.anything(),
     );
   });
@@ -91,7 +98,7 @@ describe("PublicacionDetalle", () => {
 
   it("muestra el HTML del contenido como texto, sin interpretarlo", async () => {
     const contenido = "<b>negrita</b> y <script>alert(1)</script>";
-    fetchFalso.mockResolvedValue(respuestaFalsa(200, { datos: crearDetalle(contenido) }));
+    simularDetalle(fetchFalso, crearDetalle(contenido));
 
     const { container } = pintarDetalle();
 

@@ -4,6 +4,7 @@
  * solo los campos que interesan en ese test.
  */
 
+import type { Comentario, ComentarioPropio } from "../tipos/comentario";
 import type { Convocatoria } from "../tipos/convocatoria";
 
 export function crearConvocatoria(
@@ -25,6 +26,34 @@ export function crearConvocatoria(
     autor: { id: 1, nombre: "Equipo editorial" },
     categoria: { id: 13, nombre: "Formación digital", slug: "formacion-digital" },
     localidades: [{ id: 21, nombre: "Estepa" }],
+    ...cambios,
+  };
+}
+
+export function crearComentario(
+  id: number,
+  contenido: string,
+  cambios: Partial<Comentario> = {},
+): Comentario {
+  return {
+    id,
+    contenido,
+    estado: "APROBADO",
+    creadoEn: "2026-12-18T10:00:00.000Z",
+    autor: { id: 2, nombre: "Vecina de Estepa" },
+    ...cambios,
+  };
+}
+
+export function crearComentarioPropio(
+  id: number,
+  contenido: string,
+  cambios: Partial<ComentarioPropio> = {},
+): ComentarioPropio {
+  return {
+    ...crearComentario(id, contenido, { estado: "PENDIENTE" }),
+    publicacion: { id: 18, titulo: "Charla de comercio" },
+    convocatoria: null,
     ...cambios,
   };
 }

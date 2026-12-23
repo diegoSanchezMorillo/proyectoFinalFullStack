@@ -7,23 +7,11 @@ import { render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router";
 
-import { CLAVE_TOKEN, CLAVE_USUARIO, ROLES_PANEL } from "../../config/constantes";
+import { ROLES_PANEL } from "../../config/constantes";
 import ProveedorSesion from "../../contextos/ProveedorSesion";
-import type { Rol, Usuario } from "../../tipos/usuario";
+import type { Rol } from "../../tipos/usuario";
 import RutaProtegida from "../../componentes/RutaProtegida";
-
-// Deja en localStorage una sesión del rol indicado, como la que guarda el login.
-function guardarSesionDePrueba(rol: Rol) {
-  const usuario: Usuario = {
-    id: 1,
-    nombre: "Usuario Prueba",
-    email: "prueba@conexionrural.es",
-    rol,
-    creadoEn: "2026-01-01T00:00:00.000Z",
-  };
-  localStorage.setItem(CLAVE_TOKEN, "token-de-prueba");
-  localStorage.setItem(CLAVE_USUARIO, JSON.stringify(usuario));
-}
+import { guardarSesionDePrueba } from "../sesion-prueba";
 
 // Monta la ruta protegida en /privada, con una página de login a la que redirigir.
 function pintarRuta(roles?: Rol[]) {

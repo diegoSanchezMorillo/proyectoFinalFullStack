@@ -1,8 +1,61 @@
-// Página de los comentarios del usuario con sesión.
+/**
+ * MisComentarios.tsx
+ * Página privada con los comentarios del usuario, en cualquier estado y con el más reciente
+ * primero. Desde aquí se pueden editar y borrar. La página vive en la URL (?pagina=2).
+ */
 
-/** Muestra el título de la página de comentarios propios. */
+import { useCallback } from "react";
+
+import EstadoCarga from "../../componentes/EstadoCarga";
+import Paginacion from "../../componentes/Paginacion";
+import TarjetaComentarioPropia from "../../componentes/TarjetaComentarioPropia";
+import { useCarga } from "../../hooks/use-carga";
+import { useFiltrosUrl } from "../../hooks/use-filtros-url";
+import { listarMisComentarios } from "../../servicios/comentarios.servicio";
+
 function MisComentarios() {
-  return <h1>Mis comentarios</h1>;
+  const { pagina, cambiarPagina } = useFiltrosUrl();
+
+  const pedir = useCallback(() => listarMisComentarios(pagina), [pagina]);
+  const { datos, cargando, error, recargar } = useCarga(pedir);
+
+  const comentarios = datos?.datos ?? [];
+  const totalPaginas = datos ? Math.ceil(datos.meta.total / datos.meta.limite) : 0;
+
+  // Al borrar el único comentario de la última página, se vuelve a la anterior.
+  function despuesDeBorrar() {
+    if (comentarios.length === 1 && pagina > 1) {
+      cambiarPagina(pagina - 1);
+      return;
+    }
+    recargar();
+  }
+
+  return (
+    <>
+      <h1 className="mb-2">Mis comentarios</h1>
+      <p className="text-body-secondary mb-4">
+        Los comentarios nuevos y los editados se publican cuando un moderador los aprueba.
+      </p>
+
+      <EstadoCarga
+        cargando={cargando}
+        error={error}
+        vacio={comentarios.length === 0}
+        mensajeVacio="Todavía no has escrito ningún comentario."
+      >
+        {comentarios.map((comentario) => (
+          <TarjetaComentarioPropia
+            key={comentario.id}
+            comentario={comentario}
+            alEditar={recargar}
+            alBorrar={despuesDeBorrar}
+          />
+        ))}
+        <Paginacion pagina={pagina} totalPaginas={totalPaginas} alCambiar={cambiarPagina} />
+      </EstadoCarga>
+    </>
+  );
 }
 
 export default MisComentarios;
