@@ -12,6 +12,7 @@ import ComentariosGestion from "../paginas/panel/ComentariosGestion";
 import ConvocatoriaEditar from "../paginas/panel/ConvocatoriaEditar";
 import ConvocatoriaNueva from "../paginas/panel/ConvocatoriaNueva";
 import ConvocatoriasGestion from "../paginas/panel/ConvocatoriasGestion";
+import GestionCatalogo from "../paginas/panel/GestionCatalogo";
 import Panel from "../paginas/panel/Panel";
 import PublicacionEditar from "../paginas/panel/PublicacionEditar";
 import PublicacionesGestion from "../paginas/panel/PublicacionesGestion";
@@ -61,6 +62,29 @@ function Rutas() {
           <Route path="convocatorias/nueva" element={<ConvocatoriaNueva />} />
           <Route path="convocatorias/:id" element={<ConvocatoriaEditar />} />
           <Route path="comentarios" element={<ComentariosGestion />} />
+          {/* La key da a cada pestaña su propio estado: sin ella, el aviso pasaría de una a otra. */}
+          <Route
+            path="categorias"
+            element={
+              <GestionCatalogo
+                key="categorias"
+                ruta="/categorias"
+                titulo="Categorías"
+                singular="categoría"
+              />
+            }
+          />
+          <Route
+            path="localidades"
+            element={
+              <GestionCatalogo
+                key="localidades"
+                ruta="/localidades"
+                titulo="Localidades"
+                singular="localidad"
+              />
+            }
+          />
         </Route>
         <Route path="*" element={<NoEncontrada />} />
       </Route>

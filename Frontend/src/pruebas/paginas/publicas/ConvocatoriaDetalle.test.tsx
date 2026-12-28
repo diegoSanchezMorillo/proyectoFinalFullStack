@@ -66,6 +66,7 @@ describe("ConvocatoriaDetalle", () => {
       "http://api.prueba/api/v1/convocatorias/20",
       expect.anything(),
     );
+    expect(await screen.findByText("Todavía no hay comentarios.")).toBeInTheDocument();
     expect(fetchFalso).toHaveBeenCalledWith(
       expect.stringContaining("convocatoriaId=20"),
       expect.anything(),

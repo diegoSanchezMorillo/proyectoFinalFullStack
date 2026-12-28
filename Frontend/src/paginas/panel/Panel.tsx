@@ -11,6 +11,8 @@ const SECCIONES = [
   { ruta: "publicaciones", nombre: "Publicaciones" },
   { ruta: "convocatorias", nombre: "Convocatorias" },
   { ruta: "comentarios", nombre: "Comentarios" },
+  { ruta: "categorias", nombre: "Categorías" },
+  { ruta: "localidades", nombre: "Localidades" },
 ];
 
 function Panel() {
