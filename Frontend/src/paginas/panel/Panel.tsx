@@ -10,6 +10,7 @@ import { NavLink, Outlet } from "react-router";
 const SECCIONES = [
   { ruta: "publicaciones", nombre: "Publicaciones" },
   { ruta: "convocatorias", nombre: "Convocatorias" },
+  { ruta: "comentarios", nombre: "Comentarios" },
 ];
 
 function Panel() {

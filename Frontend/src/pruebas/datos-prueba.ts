@@ -4,7 +4,7 @@
  * solo los campos que interesan en ese test.
  */
 
-import type { Comentario, ComentarioPropio } from "../tipos/comentario";
+import type { Comentario, ComentarioModeracion, ComentarioPropio } from "../tipos/comentario";
 import type { Convocatoria } from "../tipos/convocatoria";
 import type { PublicacionGestion } from "../tipos/publicacion";
 
@@ -75,6 +75,19 @@ export function crearPublicacionGestion(
     autor: { id: 1, nombre: "Equipo editorial" },
     categoria: { id: 16, nombre: "Comercio local", slug: "comercio-local" },
     localidades: [{ id: 21, nombre: "Estepa" }],
+    ...cambios,
+  };
+}
+
+export function crearComentarioModeracion(
+  id: number,
+  contenido: string,
+  cambios: Partial<ComentarioModeracion> = {},
+): ComentarioModeracion {
+  return {
+    ...crearComentarioPropio(id, contenido),
+    moderador: null,
+    moderadoEn: null,
     ...cambios,
   };
 }

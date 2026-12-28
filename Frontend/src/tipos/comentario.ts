@@ -22,3 +22,12 @@ export type ComentarioPropio = Comentario & {
   publicacion: { id: number; titulo: string } | null;
   convocatoria: { id: number; titulo: string } | null;
 };
+
+// Lo que se puede decidir al moderar: nadie lo devuelve a pendiente.
+export type EstadoModeracion = Exclude<EstadoComentario, "PENDIENTE">;
+
+// Comentario de los listados de moderación: además dice quién lo moderó y cuándo.
+export type ComentarioModeracion = ComentarioPropio & {
+  moderador: { id: number; nombre: string } | null;
+  moderadoEn: string | null;
+};

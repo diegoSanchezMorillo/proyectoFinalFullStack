@@ -7,12 +7,13 @@
 import { useState } from "react";
 import { Link } from "react-router";
 
-import { ETIQUETAS_ESTADO_COMENTARIO } from "../config/constantes";
 import { borrarComentario } from "../servicios/comentarios.servicio";
-import type { ComentarioPropio, EstadoComentario } from "../tipos/comentario";
+import type { ComentarioPropio } from "../tipos/comentario";
+import { destinoDeComentario } from "../utilidades/destino-comentario";
 import { formatearFecha } from "../utilidades/formatear-fecha";
 import BotonBorrar from "./BotonBorrar";
 import EdicionComentario from "./EdicionComentario";
+import EtiquetaEstadoComentario from "./EtiquetaEstadoComentario";
 
 type Props = {
   comentario: ComentarioPropio;
@@ -22,34 +23,10 @@ type Props = {
 
 type Modo = "ver" | "editar";
 
-// Clases de Bootstrap de cada estado.
-const CLASES_ESTADO: Record<EstadoComentario, string> = {
-  APROBADO: "text-bg-primary",
-  PENDIENTE: "text-bg-warning",
-  RECHAZADO: "text-bg-danger",
-};
-
-// Ruta y título del contenido al que pertenece el comentario.
-function destinoDe(comentario: ComentarioPropio) {
-  if (comentario.publicacion) {
-    return {
-      ruta: `/publicaciones/${comentario.publicacion.id}`,
-      titulo: comentario.publicacion.titulo,
-    };
-  }
-  if (comentario.convocatoria) {
-    return {
-      ruta: `/convocatorias/${comentario.convocatoria.id}`,
-      titulo: comentario.convocatoria.titulo,
-    };
-  }
-  return null;
-}
-
 function TarjetaComentarioPropia({ comentario, alEditar, alBorrar }: Props) {
   const [modo, setModo] = useState<Modo>("ver");
 
-  const destino = destinoDe(comentario);
+  const destino = destinoDeComentario(comentario);
 
   async function borrar() {
     await borrarComentario(comentario.id);
@@ -59,9 +36,7 @@ function TarjetaComentarioPropia({ comentario, alEditar, alBorrar }: Props) {
   return (
     <article className="border rounded p-3 mb-3">
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-        <span className={`badge ${CLASES_ESTADO[comentario.estado]}`}>
-          {ETIQUETAS_ESTADO_COMENTARIO[comentario.estado]}
-        </span>
+        <EtiquetaEstadoComentario estado={comentario.estado} />
         <time className="text-body-secondary" dateTime={comentario.creadoEn}>
           {formatearFecha(comentario.creadoEn)}
         </time>

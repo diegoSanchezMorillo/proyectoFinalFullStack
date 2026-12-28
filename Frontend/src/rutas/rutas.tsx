@@ -8,6 +8,7 @@ import { Navigate, Route, Routes } from "react-router";
 import Layout from "../componentes/Layout";
 import RutaProtegida from "../componentes/RutaProtegida";
 import { ROLES_PANEL } from "../config/constantes";
+import ComentariosGestion from "../paginas/panel/ComentariosGestion";
 import ConvocatoriaEditar from "../paginas/panel/ConvocatoriaEditar";
 import ConvocatoriaNueva from "../paginas/panel/ConvocatoriaNueva";
 import ConvocatoriasGestion from "../paginas/panel/ConvocatoriasGestion";
@@ -59,6 +60,7 @@ function Rutas() {
           <Route path="convocatorias" element={<ConvocatoriasGestion />} />
           <Route path="convocatorias/nueva" element={<ConvocatoriaNueva />} />
           <Route path="convocatorias/:id" element={<ConvocatoriaEditar />} />
+          <Route path="comentarios" element={<ComentariosGestion />} />
         </Route>
         <Route path="*" element={<NoEncontrada />} />
       </Route>
