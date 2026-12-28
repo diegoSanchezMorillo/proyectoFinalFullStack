@@ -21,6 +21,7 @@ import { listarCategorias } from "../../servicios/categorias.servicio";
 import { listarConvocatorias } from "../../servicios/convocatorias.servicio";
 import { listarLocalidades } from "../../servicios/localidades.servicio";
 import { despuesDeBorrar } from "../../utilidades/despues-de-borrar";
+import { contarPaginas } from "../../utilidades/contar-paginas";
 
 const COLUMNAS = ["Convocatoria", "Tipo y estado", "Plazo", "Autor", "Acciones"];
 
@@ -51,7 +52,7 @@ function ConvocatoriasGestion() {
   const { datos: localidades } = useCarga(listarLocalidades);
 
   const convocatorias = datos?.datos ?? [];
-  const totalPaginas = datos ? Math.ceil(datos.meta.total / datos.meta.limite) : 0;
+  const totalPaginas = contarPaginas(datos?.meta);
   const esAdmin = usuario?.rol === "ADMIN";
 
   return (

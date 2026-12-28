@@ -18,6 +18,7 @@ import { useFiltrosUrl } from "../../hooks/use-filtros-url";
 import { crearElemento, listarCatalogo } from "../../servicios/catalogos.servicio";
 import type { RutaCatalogo } from "../../tipos/catalogo";
 import { despuesDeBorrar } from "../../utilidades/despues-de-borrar";
+import { contarPaginas } from "../../utilidades/contar-paginas";
 
 type Props = {
   ruta: RutaCatalogo;
@@ -39,7 +40,7 @@ function GestionCatalogo({ ruta, titulo, singular }: Props) {
   const { datos, cargando, error, recargar } = useCarga(pedir);
 
   const elementos = datos?.datos ?? [];
-  const totalPaginas = datos ? Math.ceil(datos.meta.total / datos.meta.limite) : 0;
+  const totalPaginas = contarPaginas(datos?.meta);
   const esAdmin = usuario?.rol === "ADMIN";
 
   async function crear(nombre: string) {

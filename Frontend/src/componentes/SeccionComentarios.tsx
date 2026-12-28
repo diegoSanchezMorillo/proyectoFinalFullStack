@@ -13,6 +13,7 @@ import EstadoCarga from "./EstadoCarga";
 import FormularioComentario from "./FormularioComentario";
 import Paginacion from "./Paginacion";
 import TarjetaComentario from "./TarjetaComentario";
+import { contarPaginas } from "../utilidades/contar-paginas";
 
 type Props = {
   tipo: TipoContenido;
@@ -27,7 +28,7 @@ function SeccionComentarios({ tipo, id, cerrada = false }: Props) {
   const { datos, cargando, error } = useCarga(pedir);
 
   const comentarios = datos?.datos ?? [];
-  const totalPaginas = datos ? Math.ceil(datos.meta.total / datos.meta.limite) : 0;
+  const totalPaginas = contarPaginas(datos?.meta);
 
   return (
     <section className="mt-5" aria-labelledby="titulo-comentarios">

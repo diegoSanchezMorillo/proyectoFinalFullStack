@@ -16,8 +16,11 @@ import { useFiltrosUrl } from "../../hooks/use-filtros-url";
 import { listarCategorias } from "../../servicios/categorias.servicio";
 import { listarLocalidades } from "../../servicios/localidades.servicio";
 import { listarPublicaciones } from "../../servicios/publicaciones.servicio";
+import { contarPaginas } from "../../utilidades/contar-paginas";
+import { useTitulo } from "../../hooks/use-titulo";
 
 function Publicaciones() {
+  useTitulo("Publicaciones");
   // 1. Página y filtros salen de la URL.
   const { pagina, leerFiltro, cambiarFiltro, cambiarPagina } = useFiltrosUrl();
   const categoria = leerFiltro("categoria");
@@ -34,7 +37,7 @@ function Publicaciones() {
   const { datos: categorias } = useCarga(listarCategorias);
   const { datos: localidades } = useCarga(listarLocalidades);
 
-  const totalPaginas = datos ? Math.ceil(datos.meta.total / datos.meta.limite) : 0;
+  const totalPaginas = contarPaginas(datos?.meta);
 
   return (
     <>

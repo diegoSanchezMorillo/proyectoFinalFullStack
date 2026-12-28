@@ -15,8 +15,11 @@ import { useFiltrosUrl } from "../../hooks/use-filtros-url";
 import { listarCategorias } from "../../servicios/categorias.servicio";
 import { listarConvocatorias } from "../../servicios/convocatorias.servicio";
 import { listarLocalidades } from "../../servicios/localidades.servicio";
+import { contarPaginas } from "../../utilidades/contar-paginas";
+import { useTitulo } from "../../hooks/use-titulo";
 
 function Convocatorias() {
+  useTitulo("Convocatorias");
   // 1. Página y filtros salen de la URL.
   const { pagina, leerFiltro, cambiarFiltro, cambiarPagina } = useFiltrosUrl();
   const tipo = leerFiltro("tipo");
@@ -35,7 +38,7 @@ function Convocatorias() {
   const { datos: categorias } = useCarga(listarCategorias);
   const { datos: localidades } = useCarga(listarLocalidades);
 
-  const totalPaginas = datos ? Math.ceil(datos.meta.total / datos.meta.limite) : 0;
+  const totalPaginas = contarPaginas(datos?.meta);
 
   return (
     <>

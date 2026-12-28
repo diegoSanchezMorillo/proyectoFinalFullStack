@@ -19,6 +19,7 @@ import { useFiltrosUrl } from "../../hooks/use-filtros-url";
 import { listarModeracion } from "../../servicios/comentarios-gestion.servicio";
 import type { EstadoComentario } from "../../tipos/comentario";
 import { despuesDeBorrar } from "../../utilidades/despues-de-borrar";
+import { contarPaginas } from "../../utilidades/contar-paginas";
 
 const COLUMNAS = ["Comentario", "Estado", "Acciones"];
 
@@ -41,7 +42,7 @@ function ComentariosGestion() {
   const { datos, cargando, error, recargar } = useCarga(pedir);
 
   const comentarios = datos?.datos ?? [];
-  const totalPaginas = datos ? Math.ceil(datos.meta.total / datos.meta.limite) : 0;
+  const totalPaginas = contarPaginas(datos?.meta);
   const esAdmin = usuario?.rol === "ADMIN";
 
   return (

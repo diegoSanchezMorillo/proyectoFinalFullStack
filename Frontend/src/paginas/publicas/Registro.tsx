@@ -17,8 +17,10 @@ import {
   mensajeDeError,
   type ErroresFormulario,
 } from "../../utilidades/errores-formulario";
+import { useTitulo } from "../../hooks/use-titulo";
 
 function Registro() {
+  useTitulo("Registrarse");
   const { iniciarSesion } = useSesion();
   const navegar = useNavigate();
 

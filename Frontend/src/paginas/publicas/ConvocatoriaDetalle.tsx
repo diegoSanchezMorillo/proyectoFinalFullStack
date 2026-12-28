@@ -13,12 +13,14 @@ import SeccionComentarios from "../../componentes/SeccionComentarios";
 import { useCarga } from "../../hooks/use-carga";
 import { obtenerConvocatoria } from "../../servicios/convocatorias.servicio";
 import { formatearDia } from "../../utilidades/formatear-fecha";
+import { useTitulo } from "../../hooks/use-titulo";
 
 function ConvocatoriaDetalle() {
   const { id = "" } = useParams();
 
   const pedir = useCallback(() => obtenerConvocatoria(id), [id]);
   const { datos: convocatoria, cargando, error } = useCarga(pedir);
+  useTitulo(convocatoria?.titulo ?? "Convocatoria");
 
   return (
     <>

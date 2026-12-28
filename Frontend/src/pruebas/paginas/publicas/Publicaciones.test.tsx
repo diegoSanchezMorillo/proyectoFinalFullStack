@@ -10,26 +10,12 @@ import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { PUBLICACIONES_POR_PAGINA } from "../../../config/constantes";
+import { crearPublicacion } from "../../datos-prueba";
 import { respuestaFalsa } from "../../respuesta-falsa";
-import type { Publicacion } from "../../../tipos/publicacion";
 import Publicaciones from "../../../paginas/publicas/Publicaciones";
 import { simularApi } from "../../simular-api";
 
 const fetchFalso = vi.fn();
-
-function crearPublicacion(id: number, titulo: string): Publicacion {
-  return {
-    id,
-    titulo,
-    slug: `publicacion-${id}`,
-    resumen: `Resumen de ${titulo}`,
-    imagen: null,
-    fechaPublicacion: "2026-12-17T17:32:44.138Z",
-    autor: { id: 1, nombre: "Equipo editorial" },
-    categoria: { id: 16, nombre: "Comercio local", slug: "comercio-local" },
-    localidades: [{ id: 21, nombre: "Estepa" }],
-  };
-}
 
 function pintarListado() {
   render(

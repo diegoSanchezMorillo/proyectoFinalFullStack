@@ -18,6 +18,7 @@ import { useCarga } from "../../hooks/use-carga";
 import { useFiltrosUrl } from "../../hooks/use-filtros-url";
 import { listarPublicacionesGestion } from "../../servicios/publicaciones-gestion.servicio";
 import { despuesDeBorrar } from "../../utilidades/despues-de-borrar";
+import { contarPaginas } from "../../utilidades/contar-paginas";
 
 const COLUMNAS = ["Título", "Estado", "Fecha", "Acciones"];
 
@@ -36,7 +37,7 @@ function PublicacionesGestion() {
   const { datos, cargando, error, recargar } = useCarga(pedir);
 
   const publicaciones = datos?.datos ?? [];
-  const totalPaginas = datos ? Math.ceil(datos.meta.total / datos.meta.limite) : 0;
+  const totalPaginas = contarPaginas(datos?.meta);
   const esAdmin = usuario?.rol === "ADMIN";
 
   return (

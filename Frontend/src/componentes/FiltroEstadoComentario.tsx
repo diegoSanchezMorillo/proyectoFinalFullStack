@@ -16,7 +16,11 @@ export const ESTADOS_COMENTARIO: EstadoComentario[] = ["PENDIENTE", "APROBADO", 
 
 function FiltroEstadoComentario({ estado, alCambiar }: Props) {
   return (
-    <div className="btn-group mb-4" role="group" aria-label="Estado de los comentarios">
+    <div
+      className="d-flex flex-wrap gap-2 mb-4"
+      role="group"
+      aria-label="Estado de los comentarios"
+    >
       {ESTADOS_COMENTARIO.map((opcion) => (
         <button
           key={opcion}

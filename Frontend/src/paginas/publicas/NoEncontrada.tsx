@@ -4,8 +4,10 @@
  */
 
 import { Link } from "react-router";
+import { useTitulo } from "../../hooks/use-titulo";
 
 function NoEncontrada() {
+  useTitulo("Página no encontrada");
   return (
     <>
       <h1>Página no encontrada</h1>

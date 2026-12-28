@@ -13,6 +13,7 @@ import { ELEMENTOS_EN_INICIO } from "../../config/constantes";
 import { useCarga } from "../../hooks/use-carga";
 import { listarProximasACerrar } from "../../servicios/convocatorias.servicio";
 import { listarPublicaciones } from "../../servicios/publicaciones.servicio";
+import { useTitulo } from "../../hooks/use-titulo";
 
 // Peticiones fijas: se definen fuera del componente para que no cambien en cada render.
 function pedirProximas() {
@@ -24,6 +25,7 @@ function pedirUltimas() {
 }
 
 function Inicio() {
+  useTitulo("");
   const {
     datos: proximas,
     cargando: cargandoProximas,

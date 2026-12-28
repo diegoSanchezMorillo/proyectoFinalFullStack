@@ -84,3 +84,6 @@ export const TAMANO_MAXIMO_IMAGEN = TAMANO_MAXIMO_IMAGEN_MB * 1024 * 1024;
 
 // Formatos de imagen que admite la API.
 export const TIPOS_IMAGEN = ["image/jpeg", "image/png", "image/webp"];
+
+// Nombre de la aplicación, que acompaña al título de cada página en la pestaña del navegador.
+export const NOMBRE_APLICACION = "Conexión Rural";

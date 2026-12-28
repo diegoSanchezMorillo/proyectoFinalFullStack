@@ -13,12 +13,14 @@ import { useCarga } from "../../hooks/use-carga";
 import { obtenerPublicacion } from "../../servicios/publicaciones.servicio";
 import { formatearFecha } from "../../utilidades/formatear-fecha";
 import { urlImagen } from "../../utilidades/url-imagen";
+import { useTitulo } from "../../hooks/use-titulo";
 
 function PublicacionDetalle() {
   const { id = "" } = useParams();
 
   const pedir = useCallback(() => obtenerPublicacion(id), [id]);
   const { datos: publicacion, cargando, error } = useCarga(pedir);
+  useTitulo(publicacion?.titulo ?? "Publicación");
 
   const imagen = publicacion ? urlImagen(publicacion.imagen) : null;
 
