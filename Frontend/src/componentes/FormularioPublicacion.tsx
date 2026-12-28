@@ -5,19 +5,11 @@
  * errores; qué hacer con los datos válidos lo decide quien lo usa, con alGuardar.
  */
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
-
 import { useCarga } from "../hooks/use-carga";
+import { useFormulario } from "../hooks/use-formulario";
 import { esquemaPublicacion, type DatosPublicacion } from "../esquemas/publicacion.esquema";
 import { listarCategorias } from "../servicios/categorias.servicio";
 import { listarLocalidades } from "../servicios/localidades.servicio";
-import { ErrorApi } from "../utilidades/error-api";
-import {
-  erroresDeApi,
-  erroresDeZod,
-  mensajeDeError,
-  type ErroresFormulario,
-} from "../utilidades/errores-formulario";
 import CampoAreaTexto from "./CampoAreaTexto";
 import CampoLocalidades from "./CampoLocalidades";
 import CampoTexto from "./CampoTexto";
@@ -56,45 +48,8 @@ function FormularioPublicacion({
   const categorias = useCarga(listarCategorias);
   const localidades = useCarga(listarLocalidades);
 
-  const [valores, setValores] = useState(valoresIniciales);
-  const [errores, setErrores] = useState<ErroresFormulario>({});
-  const [errorGeneral, setErrorGeneral] = useState("");
-  const [guardado, setGuardado] = useState(false);
-  const [enviando, setEnviando] = useState(false);
-
-  function alCambiar(evento: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
-    setValores({ ...valores, [evento.target.name]: evento.target.value });
-  }
-
-  async function alEnviar(evento: FormEvent) {
-    evento.preventDefault();
-    setErrorGeneral("");
-    setGuardado(false);
-
-    // 1. Se valida en el navegador antes de molestar a la API.
-    const resultado = esquemaPublicacion.safeParse(valores);
-    if (!resultado.success) {
-      setErrores(erroresDeZod(resultado.error));
-      return;
-    }
-    setErrores({});
-
-    // 2. Quien usa el formulario guarda los datos (crear o editar).
-    setEnviando(true);
-    try {
-      await alGuardar(resultado.data);
-      setGuardado(true);
-    } catch (error) {
-      // 3. Un 422 de la API va junto a su campo; cualquier otro fallo, encima del formulario.
-      if (error instanceof ErrorApi && error.estado === 422 && error.detalles) {
-        setErrores(erroresDeApi(error.detalles));
-      } else {
-        setErrorGeneral(mensajeDeError(error));
-      }
-    } finally {
-      setEnviando(false);
-    }
-  }
+  const { valores, errores, errorGeneral, guardado, enviando, alCambiar, cambiarValor, alEnviar } =
+    useFormulario(esquemaPublicacion, valoresIniciales, alGuardar);
 
   return (
     <EstadoCarga
@@ -146,7 +101,7 @@ function FormularioPublicacion({
             textoTodas="Elige una categoría"
             opciones={categorias.datos ?? []}
             valor={valores.categoriaId}
-            alCambiar={(valor) => setValores({ ...valores, categoriaId: valor })}
+            alCambiar={(valor) => cambiarValor("categoriaId", valor)}
             error={errores.categoriaId}
           />
         </div>
@@ -154,7 +109,7 @@ function FormularioPublicacion({
         <CampoLocalidades
           localidades={localidades.datos ?? []}
           seleccionadas={valores.localidades}
-          alCambiar={(ids) => setValores({ ...valores, localidades: ids })}
+          alCambiar={(ids) => cambiarValor("localidades", ids)}
           error={errores.localidades}
         />
 

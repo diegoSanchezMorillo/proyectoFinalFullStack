@@ -12,6 +12,7 @@ import TarjetaComentarioPropia from "../../componentes/TarjetaComentarioPropia";
 import { useCarga } from "../../hooks/use-carga";
 import { useFiltrosUrl } from "../../hooks/use-filtros-url";
 import { listarMisComentarios } from "../../servicios/comentarios.servicio";
+import { despuesDeBorrar } from "../../utilidades/despues-de-borrar";
 
 function MisComentarios() {
   const { pagina, cambiarPagina } = useFiltrosUrl();
@@ -21,15 +22,6 @@ function MisComentarios() {
 
   const comentarios = datos?.datos ?? [];
   const totalPaginas = datos ? Math.ceil(datos.meta.total / datos.meta.limite) : 0;
-
-  // Al borrar el único comentario de la última página, se vuelve a la anterior.
-  function despuesDeBorrar() {
-    if (comentarios.length === 1 && pagina > 1) {
-      cambiarPagina(pagina - 1);
-      return;
-    }
-    recargar();
-  }
 
   return (
     <>
@@ -49,7 +41,7 @@ function MisComentarios() {
             key={comentario.id}
             comentario={comentario}
             alEditar={recargar}
-            alBorrar={despuesDeBorrar}
+            alBorrar={() => despuesDeBorrar(comentarios.length, pagina, cambiarPagina, recargar)}
           />
         ))}
         <Paginacion pagina={pagina} totalPaginas={totalPaginas} alCambiar={cambiarPagina} />

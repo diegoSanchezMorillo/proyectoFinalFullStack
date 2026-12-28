@@ -10,6 +10,7 @@ import { peticion } from "./cliente-api";
 
 type Filtros = {
   pagina: number;
+  limite?: number;
   tipo?: string;
   categoria?: string;
   localidad?: string;
@@ -18,12 +19,12 @@ type Filtros = {
 
 /**
  * Pide una página de convocatorias, con filtros opcionales por tipo, categoría, localidad
- * y estado.
+ * y estado. Si no se indica el límite, se usan las que caben en una página del listado.
  * @returns Las convocatorias y los datos de paginación.
  */
 export async function listarConvocatorias(filtros: Filtros) {
   return peticion<Listado<Convocatoria>>("/convocatorias", {
-    parametros: { ...filtros, limite: CONVOCATORIAS_POR_PAGINA },
+    parametros: { limite: CONVOCATORIAS_POR_PAGINA, ...filtros },
   });
 }
 

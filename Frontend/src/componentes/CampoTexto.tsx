@@ -11,7 +11,7 @@ type Props = {
   valor: string;
   alCambiar: (evento: ChangeEvent<HTMLInputElement>) => void;
   error?: string;
-  tipo?: "text" | "email" | "password";
+  tipo?: "text" | "email" | "password" | "date";
   autoComplete?: string;
 };
 

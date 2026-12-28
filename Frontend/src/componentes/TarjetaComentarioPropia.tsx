@@ -10,8 +10,8 @@ import { Link } from "react-router";
 import { ETIQUETAS_ESTADO_COMENTARIO } from "../config/constantes";
 import { borrarComentario } from "../servicios/comentarios.servicio";
 import type { ComentarioPropio, EstadoComentario } from "../tipos/comentario";
-import { mensajeDeError } from "../utilidades/errores-formulario";
 import { formatearFecha } from "../utilidades/formatear-fecha";
+import BotonBorrar from "./BotonBorrar";
 import EdicionComentario from "./EdicionComentario";
 
 type Props = {
@@ -20,7 +20,7 @@ type Props = {
   alBorrar: () => void;
 };
 
-type Modo = "ver" | "editar" | "borrar";
+type Modo = "ver" | "editar";
 
 // Clases de Bootstrap de cada estado.
 const CLASES_ESTADO: Record<EstadoComentario, string> = {
@@ -48,21 +48,12 @@ function destinoDe(comentario: ComentarioPropio) {
 
 function TarjetaComentarioPropia({ comentario, alEditar, alBorrar }: Props) {
   const [modo, setModo] = useState<Modo>("ver");
-  const [borrando, setBorrando] = useState(false);
-  const [errorBorrado, setErrorBorrado] = useState("");
 
   const destino = destinoDe(comentario);
 
-  async function confirmarBorrado() {
-    setErrorBorrado("");
-    setBorrando(true);
-    try {
-      await borrarComentario(comentario.id);
-      alBorrar();
-    } catch (error) {
-      setErrorBorrado(mensajeDeError(error));
-      setBorrando(false);
-    }
+  async function borrar() {
+    await borrarComentario(comentario.id);
+    alBorrar();
   }
 
   return (
@@ -92,50 +83,16 @@ function TarjetaComentarioPropia({ comentario, alEditar, alBorrar }: Props) {
         <>
           <div className="texto-con-saltos mb-3">{comentario.contenido}</div>
 
-          {errorBorrado && (
-            <div className="alert alert-danger" role="alert">
-              {errorBorrado}
-            </div>
-          )}
-
-          {modo === "borrar" ? (
-            <div className="d-flex flex-wrap align-items-center gap-2">
-              <span>¿Seguro que quieres borrarlo?</span>
-              <button
-                type="button"
-                className="btn btn-sm btn-danger"
-                disabled={borrando}
-                onClick={confirmarBorrado}
-              >
-                {borrando ? "Borrando..." : "Sí, borrar"}
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm btn-outline-secondary"
-                disabled={borrando}
-                onClick={() => setModo("ver")}
-              >
-                No
-              </button>
-            </div>
-          ) : (
-            <div className="d-flex gap-2">
-              <button
-                type="button"
-                className="btn btn-sm btn-outline-primary"
-                onClick={() => setModo("editar")}
-              >
-                Editar
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm btn-outline-danger"
-                onClick={() => setModo("borrar")}
-              >
-                Borrar
-              </button>
-            </div>
-          )}
+          <div className="d-flex flex-wrap align-items-start gap-2">
+            <button
+              type="button"
+              className="btn btn-sm btn-outline-primary"
+              onClick={() => setModo("editar")}
+            >
+              Editar
+            </button>
+            <BotonBorrar alConfirmar={borrar} pregunta="¿Seguro que quieres borrarlo?" />
+          </div>
         </>
       )}
     </article>

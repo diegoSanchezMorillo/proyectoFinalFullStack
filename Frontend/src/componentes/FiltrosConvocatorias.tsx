@@ -4,7 +4,7 @@
  * No pide datos: recibe las opciones y avisa de qué filtro cambia y a qué valor.
  */
 
-import { ETIQUETAS_ESTADO, ETIQUETAS_TIPO } from "../config/constantes";
+import { ETIQUETAS_ESTADO, OPCIONES_TIPO } from "../config/constantes";
 import type { Categoria, Localidad } from "../tipos/publicacion";
 import SelectFiltro from "./SelectFiltro";
 
@@ -17,8 +17,7 @@ type Props = {
   alCambiar: (filtro: NombreFiltroConvocatoria, valor: string) => void;
 };
 
-// Las opciones de tipo y de estado salen de las etiquetas: se calculan una sola vez.
-const opcionesTipo = Object.entries(ETIQUETAS_TIPO).map(([id, nombre]) => ({ id, nombre }));
+// Las opciones de estado salen de las etiquetas: se calculan una sola vez.
 const opcionesEstado = Object.entries(ETIQUETAS_ESTADO).map(([id, nombre]) => ({ id, nombre }));
 
 function FiltrosConvocatorias({ categorias, localidades, valores, alCambiar }: Props) {
@@ -29,7 +28,7 @@ function FiltrosConvocatorias({ categorias, localidades, valores, alCambiar }: P
           id="filtro-tipo"
           etiqueta="Tipo"
           textoTodas="Todos los tipos"
-          opciones={opcionesTipo}
+          opciones={OPCIONES_TIPO}
           valor={valores.tipo}
           alCambiar={(valor) => alCambiar("tipo", valor)}
         />

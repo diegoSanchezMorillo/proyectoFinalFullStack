@@ -42,6 +42,9 @@ export const ETIQUETAS_TIPO: Record<TipoConvocatoria, string> = {
   CURSO: "Curso",
 };
 
+// Las opciones del desplegable de tipo salen de las etiquetas.
+export const OPCIONES_TIPO = Object.entries(ETIQUETAS_TIPO).map(([id, nombre]) => ({ id, nombre }));
+
 // Texto que se muestra de cada estado de convocatoria.
 export const ETIQUETAS_ESTADO: Record<EstadoConvocatoria, string> = {
   PROXIMA: "Próxima",
